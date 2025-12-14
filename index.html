@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pro To-Do — Interactive Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">✓</div>
+        <div>
+          <h1 id="app-title">Pro To-Do</h1>
+          <p class="subtitle">Organize. Focus. Finish.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="theme-control">
+          <input id="darkToggle" type="checkbox" />
+          <span>Dark</span>
+        </label>
+
+        <label class="color-control" title="Pick theme color">
+          <input id="themeColor" type="color" value="#4CAF50" />
+        </label>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div class="welcome-left">
+        <h2>Welcome, <span id="user-name">User</span> 👋</h2>
+        <div class="name-row">
+          <input id="nameInput" type="text" placeholder="Enter your name" aria-label="Enter your name">
+          <button id="saveName">Save</button>
+        </div>
+        <small class="hint">Your name, theme and tasks are saved locally.</small>
+      </div>
+      <div class="welcome-right">
+        <div class="stats">
+          <strong id="totalCount">0</strong>
+          <span>tasks</span>
+        </div>
+        <div class="stats">
+          <strong id="doneCount">0</strong>
+          <span>completed</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="composer">
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <input id="taskInput" type="text" placeholder="What do you want to do?" aria-label="Task title" required>
+        <input id="dateInput" type="date" aria-label="Due date">
+        <select id="priorityInput" aria-label="Priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button id="addTask" type="submit">Add</button>
+      </form>
+
+      <div class="filters">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filter="all" role="tab">All</button>
+          <button class="tab" data-filter="active" role="tab">Active</button>
+          <button class="tab" data-filter="completed" role="tab">Completed</button>
+        </div>
+
+        <div class="sort">
+          <label>Sort:</label>
+          <select id="sortBy" aria-label="Sort tasks">
+            <option value="added">Recently Added</option>
+            <option value="priority">Priority</option>
+            <option value="date">Due Date</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="task-area">
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+    </section>
+
+    <footer class="bottombar">
+      <div class="legend">
+        <span class="dot low" aria-hidden="true"></span> Low
+        <span class="dot medium" aria-hidden="true"></span> Medium
+        <span class="dot high" aria-hidden="true"></span> High
+      </div>
+      <div class="actions">
+        <button id="clearCompleted">Clear Completed</button>
+        <button id="exportTasks">Export JSON</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
